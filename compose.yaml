@@ -1,0 +1,32 @@
+services:
+  maindb:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: maindb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # initial data
+      - ./maindb_initial_data/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  archivedb:
+    image: postgres:15
+    container_name: archivedb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: archivedb
+    ports:
+      - "5433:5432"
+    volumes:
+      - archivedbdata:/var/lib/postgresql/data
+      # initial data
+      - ./archivedb_initial_data/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pgdata:
+  archivedbdata:
